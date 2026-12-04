@@ -82,6 +82,13 @@ Pull requests are welcome. Some ideas: a menu-bar mini player, scrobbling
 loved tracks to your Last.fm account, an "open in your streaming app"
 link for loved tracks, or a fourth channel if the station ever adds one.
 
+## Privacy
+
+Prog Player collects nothing: there are no accounts, analytics, or tracking.
+Loved tracks are stored only on your Mac. The app connects only to the
+station's Radio.co servers to stream audio and fetch now-playing info. See
+the [privacy policy](PRIVACY.md).
+
 ## Disclaimer
 
 Prog Player is an **unofficial**, fan-made client. It is not affiliated with,
