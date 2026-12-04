@@ -10,7 +10,7 @@ This machine has **Command Line Tools only** (Swift 6.3, macOS SDK 26). Everythi
 swift build                # compile
 swift test                 # unit tests (swift-testing, not XCTest)
 swift run ProgPlayer       # run the app from source
-./scripts/make-app.sh      # bundle build/ProgPlayer.app (ad-hoc signed)
+./scripts/make-app.sh      # bundle universal build/ProgPlayer.app (ad-hoc; SIGN_IDENTITY=… for Developer ID + hardened runtime)
 ```
 
 Never call `xcodebuild`, never create an `.xcodeproj`.

@@ -40,7 +40,16 @@ There's no skip, ban, or seek. It's radio: the DJ picks the next song,
 same as it always was. Your loved list is a record of what caught your
 ear, not a jukebox.
 
-## Install
+## Download
+
+**[Download Prog Player for Mac](https://github.com/cagdarts/prog-player/releases/latest/download/ProgPlayer.zip)**
+(requires **macOS 14+**).
+It's universal (Apple silicon and Intel), signed with a Developer ID, and
+notarized by Apple. Unzip it, drag **ProgPlayer.app** into Applications,
+and double-click to open. All versions are on the
+[Releases](https://github.com/cagdarts/prog-player/releases) page.
+
+## Build from source
 
 Requires **macOS 14+** and Swift 6 (Xcode Command Line Tools are enough;
 you don't need Xcode).
@@ -48,12 +57,13 @@ you don't need Xcode).
 ```bash
 git clone https://github.com/cagdarts/prog-player.git
 cd prog-player
-./scripts/make-app.sh              # builds build/ProgPlayer.app
+./scripts/make-app.sh              # builds build/ProgPlayer.app (universal)
 cp -R build/ProgPlayer.app /Applications/
 ```
 
-The bundle is ad-hoc signed. The first time you open it, right-click the
-app and choose **Open**.
+A local build is ad-hoc signed, so the first time you open it, right-click
+the app and choose **Open**. To make a notarizable build, set
+`SIGN_IDENTITY="Developer ID Application: …"` before running the script.
 
 ## Hack on it
 
