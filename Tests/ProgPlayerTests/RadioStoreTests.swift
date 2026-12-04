@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import ProgRadio
+@testable import ProgPlayer
 
 @MainActor
 final class FakePlayer: AudioPlaying {

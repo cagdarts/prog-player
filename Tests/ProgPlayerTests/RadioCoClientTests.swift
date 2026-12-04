@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import ProgRadio
+@testable import ProgPlayer
 
 /// Serves canned responses; records the last URL requested.
 final class StubURLProtocol: URLProtocol {

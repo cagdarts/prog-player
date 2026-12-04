@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import ProgRadio
+@testable import ProgPlayer
 
 // Trimmed real response captured from public.radio.co on 2026-07-07.
 private let fixture = Data("""

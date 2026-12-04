@@ -13,13 +13,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct ProgRadioApp: App {
+struct ProgPlayerApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     var body: some Scene {
         // Single-window player: Window (not WindowGroup) so Cmd+N can't spawn
         // a second store/player/media-key registration.
-        Window("Prog Radio", id: "main") {
+        Window("Prog Player", id: "main") {
             ContentView()
         }
         .windowResizability(.contentSize)

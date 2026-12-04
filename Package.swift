@@ -2,20 +2,20 @@
 import PackageDescription
 
 let package = Package(
-    name: "ProgRadio",
+    name: "ProgPlayer",
     platforms: [.macOS(.v14)],
     dependencies: [
         .package(url: "https://github.com/apple/swift-testing.git", exact: "0.99.0"),
     ],
     targets: [
-        .executableTarget(name: "ProgRadio", path: "Sources/ProgRadio"),
+        .executableTarget(name: "ProgPlayer", path: "Sources/ProgPlayer"),
         .testTarget(
-            name: "ProgRadioTests",
+            name: "ProgPlayerTests",
             dependencies: [
-                "ProgRadio",
+                "ProgPlayer",
                 .product(name: "Testing", package: "swift-testing"),
             ],
-            path: "Tests/ProgRadioTests"
+            path: "Tests/ProgPlayerTests"
         ),
     ]
 )

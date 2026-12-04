@@ -38,7 +38,7 @@ final class NowPlayingCenter {
         if let track = store.status?.currentTrack {
             let parsed = ParsedTrack(radioCoTitle: track.title)
             info[MPMediaItemPropertyTitle] = parsed.title
-            info[MPMediaItemPropertyArtist] = parsed.artist ?? "Prog Radio"
+            info[MPMediaItemPropertyArtist] = parsed.artist ?? "Prog Player"
             if let start = track.startTime {
                 info[MPNowPlayingInfoPropertyElapsedPlaybackTime] =
                     Date().timeIntervalSince(start)
@@ -48,7 +48,7 @@ final class NowPlayingCenter {
             }
         } else {
             info[MPMediaItemPropertyTitle] = store.channel.name
-            info[MPMediaItemPropertyArtist] = "Prog Radio"
+            info[MPMediaItemPropertyArtist] = "Prog Player"
         }
         MPNowPlayingInfoCenter.default().nowPlayingInfo = info
         MPNowPlayingInfoCenter.default().playbackState =

@@ -1,16 +1,17 @@
-# Prog Radio for macOS
+# Prog Player
 
 > *Remember when the music player was a little red-and-charcoal box in the
 > corner of your screen? Scrobbles ticking over, a ♥ button for the songs
 > that got you, and a list of everything you'd just heard. This is that
 > box, rebuilt for three stations that only play prog.*
 
-A small, native macOS player for [Prog Radio](https://progradio.com):
+**Prog Player** is a small, native macOS player for
+[Prog Radio](https://progradio.com):
 three commercial-free progressive rock channels, with live now-playing
 metadata. It's dressed in the glossy look of the mid-2000s scrobbler-era
 desktop radio.
 
-![Prog Radio for macOS — now playing on The Crimson Hall](docs/images/screenshot.png)
+![Prog Player — now playing on The Crimson Hall](docs/images/screenshot.png)
 
 Plug in your headphones, pick a hall, and let the 23-minute suites play.
 
@@ -45,10 +46,10 @@ Requires **macOS 14+** and Swift 6 (Xcode Command Line Tools are enough;
 you don't need Xcode).
 
 ```bash
-git clone https://github.com/cagdarts/progradio-macos.git
-cd progradio-macos
-./scripts/make-app.sh              # builds build/ProgRadio.app
-cp -R build/ProgRadio.app /Applications/
+git clone https://github.com/cagdarts/prog-player.git
+cd prog-player
+./scripts/make-app.sh              # builds build/ProgPlayer.app
+cp -R build/ProgPlayer.app /Applications/
 ```
 
 The bundle is ad-hoc signed. The first time you open it, right-click the
@@ -57,7 +58,7 @@ app and choose **Open**.
 ## Hack on it
 
 ```bash
-swift run ProgRadio   # run from source
+swift run ProgPlayer  # run from source
 swift test            # unit tests (swift-testing)
 ```
 
@@ -73,7 +74,7 @@ link for loved tracks, or a fourth channel if the station ever adds one.
 
 ## Disclaimer
 
-This is an **unofficial**, fan-made client. It is not affiliated with,
+Prog Player is an **unofficial**, fan-made client. It is not affiliated with,
 endorsed by, or sponsored by Prog Radio / progradio.com, Radio.co, or
 Last.fm. "Prog Radio" and "Last.fm" are the property of their respective
 owners. The visual style is an homage to the old Last.fm player and uses

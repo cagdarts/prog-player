@@ -1,6 +1,6 @@
-# Prog Radio macOS App
+# Prog Player (macOS)
 
-Native macOS player for progradio.com (Prog Radio — three progressive-rock channels), with live now-playing metadata, styled after the classic mid-2000s Last.fm player. Design mockup approved 2026-07-07; implementation plans: `docs/superpowers/plans/2026-07-07-progradio-macos-app.md` (original app) and `docs/superpowers/plans/2026-07-07-loved-tracks-tab.md` (♥ Loved tab + persistence).
+**Prog Player** — unofficial native macOS player for progradio.com (Prog Radio — three progressive-rock channels), with live now-playing metadata, styled after the classic mid-2000s Last.fm player. Design mockup approved 2026-07-07; implementation plans: `docs/superpowers/plans/2026-07-07-progradio-macos-app.md` (original app) and `docs/superpowers/plans/2026-07-07-loved-tracks-tab.md` (♥ Loved tab + persistence).
 
 ## Critical constraint: no Xcode
 
@@ -9,8 +9,8 @@ This machine has **Command Line Tools only** (Swift 6.3, macOS SDK 26). Everythi
 ```bash
 swift build                # compile
 swift test                 # unit tests (swift-testing, not XCTest)
-swift run ProgRadio        # run the app from source
-./scripts/make-app.sh      # bundle build/ProgRadio.app (ad-hoc signed)
+swift run ProgPlayer       # run the app from source
+./scripts/make-app.sh      # bundle build/ProgPlayer.app (ad-hoc signed)
 ```
 
 Never call `xcodebuild`, never create an `.xcodeproj`.
@@ -19,10 +19,10 @@ CLT toolchains do NOT bundle the `Testing` module (verified 2026-07-07: clean bu
 
 ## Architecture
 
-- SPM executable target `ProgRadio` (SwiftUI, `@main` in `Sources/ProgRadio/ProgRadioApp.swift`), platform floor macOS 14 (needed by `@Observable`).
+- SPM executable target `ProgPlayer` (SwiftUI, `@main` in `Sources/ProgPlayer/ProgPlayerApp.swift`), platform floor macOS 14 (needed by `@Observable`).
 - `State/RadioStore.swift` — single `@MainActor @Observable` source of truth: selected channel, fetched status, play state, loved tracks, volume. Polls metadata every 20s via an injected `StatusFetching` client.
 - `Services/RadioCoClient.swift` — fetches Radio.co status JSON. `Services/AudioPlayer.swift` — `AVPlayer` wrapper behind `AudioPlaying` (resume rejoins the live edge by replacing the player item). `Services/NowPlayingCenter.swift` — `MPNowPlayingInfoCenter` + media keys.
-- `Services/LovedTracksStore.swift` — `LovedTracksPersisting` + `UserDefaultsLovedTracksStore`, backing `RadioStore.lovedTracks` (JSON blob under `com.cagdas.progradio.lovedTracks`), loaded at init and saved on every toggle. `Views/LovedView.swift` renders the 4th tab; `ContentView`'s `showingLoved` flag swaps it in for the deck/history pair without touching playback or polling.
+- `Services/LovedTracksStore.swift` — `LovedTracksPersisting` + `UserDefaultsLovedTracksStore`, backing `RadioStore.lovedTracks` (JSON blob under `com.cagdas.progradio.lovedTracks`; the bundle ID stays `com.cagdas.progradio` after the rename to Prog Player so existing loved tracks survive — do not change either), loaded at init and saved on every toggle. `Views/LovedView.swift` renders the 4th tab; `ContentView`'s `showingLoved` flag swaps it in for the deck/history pair without touching playback or polling.
 - Views (`Views/`) reproduce the approved mockup top-to-bottom: HeaderView (wordmark + ON AIR equalizer), ChannelTabsView, DeckView (artwork/progress/controls), HistoryListView, StatusBarView.
 - App icon: `Resources/AppIcon-1024.png` (source master) + `Resources/AppIcon.icns` (compiled), built by `scripts/generate-icon.swift` (CoreGraphics/AppKit — a red Georgia-italic "P" on the same charcoal gradient as `HeaderView`, same monogram-tile visual language as the channel tiles). `make-app.sh` copies the `.icns` into `Contents/Resources` and sets `CFBundleIconFile`. Regenerate with `swift scripts/generate-icon.swift Resources/AppIcon-1024.png && ./scripts/build-icns.sh` — do not hand-edit the PNG/icns.
 - Tests inject fakes (`FakeClient`, `FakePlayer`); network is stubbed with `URLProtocol`. UI is verified by running the app, not unit-tested.
@@ -42,6 +42,7 @@ CLT toolchains do NOT bundle the `Testing` module (verified 2026-07-07: clean bu
 ## Design rules (from approved mockup)
 
 - Old-school Last.fm look: charcoal `#2B2B2B`/`#1C1C1C` deck, signature red `#D51007`, paper `#F2F0ED` history with `#F7F6F4` stripes. Channel accents: crimson `#C8102E`, forest `#3F7A35`, tower `#6A4FA3`. All tokens live in `Theme/Theme.swift` — never hardcode new colors in views.
+- Naming: the app is **Prog Player** (renamed from "Prog Radio" to avoid implying it is the station's official app). "Prog Radio" appears only when referring to the station itself; keep the README's unofficial/not-affiliated disclaimer.
 - Type: Georgia bold-italic for display (wordmark, track title, monograms), small system UI text (9–13pt). Glossy capsule buttons via `GlossyButtonStyle`.
 - **Native window chrome only** — user decision: no custom titlebar or traffic lights. The scene is a single `Window` (NOT `WindowGroup`) on purpose: Cmd+N must never spawn a second store/player/media-key registration — do not "fix" it back.
 - Live radio reality: no skip/ban/seek, and no on-demand replay of a loved track. Controls are Play/Pause, Love (persisted across launches via `LovedTracksStore`, browsable in the ♥ Loved tab), Volume. Progress bar is decorative (fake 8-min denominator) with a LIVE badge.
@@ -49,5 +50,5 @@ CLT toolchains do NOT bundle the `Testing` module (verified 2026-07-07: clean bu
 ## Gotchas
 
 - SPM executables launch as background processes: `AppDelegate` must call `NSApp.setActivationPolicy(.regular)` or no window appears.
-- Media-key / Now Playing routing is unreliable for bare `swift run` binaries — verify those features from the bundled `build/ProgRadio.app`.
+- Media-key / Now Playing routing is unreliable for bare `swift run` binaries — verify those features from the bundled `build/ProgPlayer.app`.
 - After a long pause, `AVPlayer.play()` resumes a stale buffer; always rejoin the live edge (see `AudioPlayer.resume()`).

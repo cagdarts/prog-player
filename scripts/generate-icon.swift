@@ -1,4 +1,4 @@
-// Renders the ProgRadio app icon: a charcoal-to-near-black rounded square
+// Renders the ProgPlayer app icon: a charcoal-to-near-black rounded square
 // (same vertical gradient recipe as HeaderView's background) with a bold
 // Georgia italic "P" in the app's signature red — the same monogram-tile
 // visual language already used for each channel (C/W/D). Run with:

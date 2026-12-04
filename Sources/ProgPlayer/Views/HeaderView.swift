@@ -6,7 +6,7 @@ struct HeaderView: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             (Text("prog").foregroundStyle(Color(hex: 0xF5F3EF))
-                + Text("radio").foregroundStyle(Theme.red))
+                + Text("player").foregroundStyle(Theme.red))
                 .font(Theme.display(21))
             Text("COMMERCIAL-FREE PROGRESSIVE ROCK · 24/7")
                 .font(Theme.ui(9))
