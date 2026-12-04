@@ -45,7 +45,7 @@ Requires **macOS 14+** and Swift 6 (Xcode Command Line Tools are enough;
 you don't need Xcode).
 
 ```bash
-git clone https://github.com/crfgxr/progradio-macos.git
+git clone https://github.com/cagdarts/progradio-macos.git
 cd progradio-macos
 ./scripts/make-app.sh              # builds build/ProgRadio.app
 cp -R build/ProgRadio.app /Applications/
