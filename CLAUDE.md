@@ -17,6 +17,38 @@ Never call `xcodebuild`, never create an `.xcodeproj` — the README promises th
 
 CLT toolchains do NOT bundle the `Testing` module (verified 2026-07-07: clean build fails with "no such module 'Testing'"). The external `swift-testing` package dependency in Package.swift (pinned `exact: "0.99.0"`, Package.resolved tracked) is therefore **required** for CLT-only builds — do not remove it as "redundant", even if it builds fine with Xcode installed. XCTest is equally unavailable on CLT.
 
+## Releasing (signed + notarized)
+
+Releases are GitHub Releases on `cagdarts/prog-player` (v1.0.0 shipped 2026-12-04). cagdasagirtas.com's "Download for Mac" links to `https://github.com/cagdarts/prog-player/releases/latest/download/ProgPlayer.zip`, so the asset must always be named exactly **`ProgPlayer.zip`**. Publishing is public: confirm with the user before tagging/creating a release.
+
+1. Bump `CFBundleShortVersionString` / `CFBundleVersion` in the Info.plist heredoc in `scripts/make-app.sh`, commit, push.
+2. Build universal + Developer ID with hardened runtime:
+   ```bash
+   SIGN_IDENTITY="Developer ID Application: Cagdas Agirtas (FDH6MWPL9X)" ./scripts/make-app.sh
+   ```
+   Output must say `Architectures: x86_64 arm64`. The app needs no entitlements (not sandboxed, network streaming only).
+3. Notarize with the stored keychain profile `prog-player-notary` (Apple ID + app-specific password, team `FDH6MWPL9X`). The user creates/renews it with `xcrun notarytool store-credentials` in their own terminal — never ask for, type, or store the password yourself. Check it with `xcrun notarytool history --keychain-profile prog-player-notary`.
+   ```bash
+   ditto -c -k --keepParent build/ProgPlayer.app build/ProgPlayer-notarize.zip
+   xcrun notarytool submit build/ProgPlayer-notarize.zip --keychain-profile prog-player-notary --wait
+   # if rejected: xcrun notarytool log <submission-id> --keychain-profile prog-player-notary
+   ```
+4. Staple, verify, and zip the **stapled** app (always `ditto`, never `zip`, so the signature survives):
+   ```bash
+   xcrun stapler staple build/ProgPlayer.app
+   spctl -a -vvv -t exec build/ProgPlayer.app   # must say: source=Notarized Developer ID
+   rm -f build/ProgPlayer.zip build/ProgPlayer-notarize.zip
+   ditto -c -k --keepParent build/ProgPlayer.app build/ProgPlayer.zip
+   ```
+5. Create the release. `gh release create --target` rejects a short SHA (HTTP 422) — pass the full one:
+   ```bash
+   gh release create vX.Y.Z build/ProgPlayer.zip -R cagdarts/prog-player --target "$(git rev-parse HEAD)" --title "Prog Player X.Y" --notes-file <notes.md>
+   ```
+   Release notes: macOS 14+, "Universal, signed and notarized", plain double-click install (no Gatekeeper/Open Anyway step), a Privacy section linking `PRIVACY.md`, and the unofficial/not-affiliated line.
+6. Verify the public link serves the new file: `curl -sSL -o /dev/null -w '%{http_code} %{size_download}\n' https://github.com/cagdarts/prog-player/releases/latest/download/ProgPlayer.zip`, then report the zip size (the website shows it).
+
+`build/` is gitignored; never commit the `.app` or zips. If a feature ever sends data anywhere (e.g. Last.fm scrobbling), update `PRIVACY.md` and the release notes' Privacy section.
+
 ## Architecture
 
 - SPM executable target `ProgPlayer` (SwiftUI, `@main` in `Sources/ProgPlayer/ProgPlayerApp.swift`), platform floor macOS 14 (needed by `@Observable`).
