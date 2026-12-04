@@ -2,9 +2,9 @@
 
 **Prog Player** — unofficial native macOS player for progradio.com (Prog Radio — three progressive-rock channels), with live now-playing metadata, styled after the classic mid-2000s Last.fm player. Design mockup approved 2026-07-07; implementation plans: `docs/superpowers/plans/2026-07-07-progradio-macos-app.md` (original app) and `docs/superpowers/plans/2026-07-07-loved-tracks-tab.md` (♥ Loved tab + persistence).
 
-## Critical constraint: no Xcode
+## Build: Swift Package Manager only
 
-This machine has **Command Line Tools only** (Swift 6.3, macOS SDK 26). Everything is Swift Package Manager:
+Everything is Swift Package Manager:
 
 ```bash
 swift build                # compile
@@ -13,9 +13,9 @@ swift run ProgPlayer       # run the app from source
 ./scripts/make-app.sh      # bundle universal build/ProgPlayer.app (ad-hoc; SIGN_IDENTITY=… for Developer ID + hardened runtime)
 ```
 
-Never call `xcodebuild`, never create an `.xcodeproj`.
+Never call `xcodebuild`, never create an `.xcodeproj` — the README promises the app builds with Command Line Tools alone, so the build must not depend on Xcode.
 
-CLT toolchains do NOT bundle the `Testing` module (verified 2026-07-07: clean build fails with "no such module 'Testing'"). The external `swift-testing` package dependency in Package.swift (pinned `exact: "0.99.0"`, Package.resolved tracked) is therefore **required** — do not remove it as "redundant". XCTest is equally unavailable on CLT.
+CLT toolchains do NOT bundle the `Testing` module (verified 2026-07-07: clean build fails with "no such module 'Testing'"). The external `swift-testing` package dependency in Package.swift (pinned `exact: "0.99.0"`, Package.resolved tracked) is therefore **required** for CLT-only builds — do not remove it as "redundant", even if it builds fine with Xcode installed. XCTest is equally unavailable on CLT.
 
 ## Architecture
 
